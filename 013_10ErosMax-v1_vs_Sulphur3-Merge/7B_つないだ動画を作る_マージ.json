@@ -1,0 +1,94 @@
+{
+  "id": "3e09fecb-72ac-52ba-9d41-8052dab9e9cc",
+  "revision": 0,
+  "last_node_id": 90,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 90,
+      "type": "Note",
+      "pos": [
+        -900,
+        -40
+      ],
+      "size": [
+        560,
+        380
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "【つないだ動画を作る】\n・素材箱のクリップを、親（続ける元）をたどって古い順に1本の動画につなぎます。\n・last_clip が latest なら、一番新しいクリップまでの流れをつなぎます。\n  分岐したときは、つなぎたい流れの最後のクリップの clip_id を書きます。\n・「実行する」を押すと右にできた動画が出ます。ボタンでダウンロードします。\n・同じ動画が ComfyUI の output/h3ps_joined/ にも保存されます。\n・2本目からは冒頭の重なりを切ってあるので、そのまま並べてつなぎます。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 1,
+      "type": "H3PSJoinChain",
+      "pos": [
+        -260,
+        -40
+      ],
+      "size": [
+        620,
+        720
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "project_name",
+          "name": "project_name",
+          "type": "STRING",
+          "widget": {
+            "name": "project_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "last_clip",
+          "name": "last_clip",
+          "type": "STRING",
+          "widget": {
+            "name": "last_clip"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "H3PSJoinChain"
+      },
+      "widgets_values": [
+        "compare_b",
+        "latest"
+      ],
+      "widgets_values_named": {
+        "project_name": "compare_b",
+        "last_clip": "latest"
+      },
+      "title": "クリップをつないだ動画を作る",
+      "color": "#1a3a2a",
+      "bgcolor": "#205a40"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.55,
+      "offset": [
+        120,
+        120
+      ]
+    }
+  },
+  "version": 0.4
+}
