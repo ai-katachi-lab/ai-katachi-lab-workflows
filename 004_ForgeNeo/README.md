@@ -1,61 +1,84 @@
-# Forge Neo × Anima Colab ノートブック
+# MiniMax H3 × 10Eros ワークフロー（実写版・アニメ版）
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ai-katachi-lab/ai-katachi-lab-workflows/blob/main/004_ForgeNeo/Forge_Neo_Colab.ipynb)
+YouTube「AIカタチラボ」の動画で使った、動画生成モデル **MiniMax H3** の派生モデル **10Eros Max** 用の [ComfyUI](https://github.com/comfyanonymous/ComfyUI) ワークフローです。画像（または文章だけ）から、音声つきの動画を作ります。実写向けとアニメ向けの2本があります。
 
-YouTube「AIカタチラボ」の動画で使った、画像生成ソフト Stable Diffusion WebUI **Forge Neo** を Google Colab で起動するノートブックです。アニメ・イラスト向けの画像生成モデル **Anima** を使えるようにしています。
-
-- 動画：https://youtu.be/_0a4ULyLpAQ
+- 動画：https://youtu.be/Qqm-3XHxuH4
 
 > **ライセンスについて（必ずお読みください）**
-> Anima のモデルは **[CircleStone Labs Non-Commercial License](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md)（非商用ライセンス）** です。モデルを商用目的で使うことはできません。生成した画像の扱いも含め、使う前にライセンス本文を確認してください。
-> このノートブックは MIT ライセンスですが、Forge Neo 本体・拡張機能・モデルにはそれぞれのライセンスが別にかかります。
+> 10Eros Max と2つの LoRA は、どれも **[MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)** にしたがって配布されています。生成した動画を公開するときは AI で作ったことを明示し、商用で使う場合は「MiniMax H3」の表示が必要です。地域や事業の規模によって条件が変わるので、使う前にライセンス本文と各配布元のページを確認してください。
+> このフォルダのワークフロー（JSON）は MIT ライセンスですが、モデルにはそれぞれのライセンスが別にかかります。
+
+## 入っているもの
+
+| ファイル | 中身 |
+|---|---|
+| `10Eros_実写_RealismPeople.json` | 実写向け。10Eros Max に Realism People LoRA（強さ 0.7）を組み合わせたもの |
+| `10Eros_アニメ_AnimaBooster.json` | アニメ向け。10Eros Max に Anima H3 Booster LoRA（強さ 0.8）を組み合わせたもの |
+
+どちらも ComfyUI 公式の MiniMax H3 画像→動画テンプレートを元に、次のように変えています。
+
+- 本体を 10Eros Max に、LoRA を実写用・アニメ用に差し替え
+- 高速化の Turbo LoRA は使わず、20ステップで画質を優先
+- 初期値を 1344×768・5秒・24fps に
+- 使い方の日本語メモを追加
+
+## 3つの使い方
+
+| モード | つなぎ方 | できること |
+|---|---|---|
+| I2V（初期設定） | 左の Load Image を自分の画像に替える | その画像から動き出す動画 |
+| T2V | `first_frame` の線を外す | 文章だけから作る動画 |
+| 先頭＋末尾 | `last_frame` に Load Image をもう1つつなぐ | 最初と最後のコマの間をつなぐ動画 |
 
 ## 必要なもの
 
-- **Google アカウント**：モデルを Google ドライブに保存します（Anima 一式で約5.6GB の空きが必要です）
-- **Colab の A100 GPU**：Colab Pro などの有料プランで A100 を選んでください。**A100 以外の GPU（無料版の T4 など）では、最初のチェックで止まる設定です。**
+- **ComfyUI**：MiniMax H3 に対応した新しいもの。古い場合はノードが赤く表示されるので、ComfyUI を更新してください。
+- **カスタムノード**：不要です（ComfyUI 標準のノードだけで動きます）。
+- **GPU**：動画では Google Colab の A100（40GB）で動かしています。家庭用 GPU では試していません。
+- **モデル**：下の表のファイル。このリポジトリには入っていないので、配布元から取得してください。
+
+## モデル
+
+ファイル名のリンクから直接ダウンロードできます（動画で使った版に固定したリンクです）。
+
+| ファイル | 置き場所（ComfyUI/models/ の中） | 大きさ | 使うワークフロー |
+|---|---|---|---|
+| [10Eros_Max_H3_FL2VA-INT8-ConvRot-HQ.safetensors](https://huggingface.co/DmitryDB/MiniMax-H3-10Eros-Max-Quants/resolve/ddc751be51e084ef1588e94a3c7b7720dea2a0c0/FL2VA/10Eros_Max_H3_FL2VA-INT8-ConvRot-HQ.safetensors) | `diffusion_models` | 約23.5GB | 両方 |
+| [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/dc559027db79c174125df4d827db55cd11178860/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | `text_encoders` | 約15.7GB | 両方 |
+| [minimax_h3_video_vae_fp16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/dc559027db79c174125df4d827db55cd11178860/vae/minimax_h3_video_vae_fp16.safetensors) | `vae` | 約5.2GB | 両方 |
+| [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/dc559027db79c174125df4d827db55cd11178860/vae/minimax_h3_audio_vae_fp32.safetensors) | `vae` | 約0.6GB | 両方 |
+| [h3-realism-people-t2v-i2v-r2v.safetensors](https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA/resolve/039cc8579d7aa357a882d7f4111b25da4f72dccc/h3-realism-people-t2v-i2v-r2v.safetensors) | `loras` | 約0.13GB | 実写 |
+| [H3_Anima_Tokenizer.safetensors](https://huggingface.co/TenStrip/Anima-H3-Booster-Lora/resolve/c3c7f955aafce16f046c4327531a04b08e47b85c/H3_Anima_Tokenizer.safetensors) | `loras` | 約0.76GB | アニメ |
+
+共通の4つで約45GB、LoRA を足して1本あたり約45〜46GBです。
+
+配布元：[DmitryDB/MiniMax-H3-10Eros-Max-Quants](https://huggingface.co/DmitryDB/MiniMax-H3-10Eros-Max-Quants)（10Eros Max を ComfyUI 用に変換したもの）／[Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)／[fal/MiniMax-H3-Realism-People-LoRA](https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA)／[TenStrip/Anima-H3-Booster-Lora](https://huggingface.co/TenStrip/Anima-H3-Booster-Lora)
 
 ## 使い方
 
-1. 上の「Open in Colab」ボタンを押して、ノートブックを開きます
-2. メニューの「ランタイム」→「ランタイムのタイプを変更」で **A100 GPU** を選びます
-3. 上のセルから順番に実行します（▶ ボタン）
-   - 「3. Google Drive のマウント」で、Google ドライブへのアクセスを許可します
-   - 「3-2. Anima モデルの自動ダウンロード」で、Anima を Google ドライブに保存します（2回目からはスキップされます）
-   - Colab では毎回環境を作り直すので、起動（「8」で URL が出る）までに20分〜1時間ほどかかります（各セルの目安時間の合計）
-4. 「8. Forge Neo 起動」のセルに表示される `https://….gradio.live` を開き、すぐ下に表示されるユーザー名とパスワードでログインします
-5. 画面左上の Checkpoint で `anima-aesthetic-v1.1.safetensors` を選び、その横の「VAE / Text Encoder」で **`qwen_image_vae.safetensors` と `qwen_3_06b_base.safetensors` の2つだけ** を選んで生成します（SDXL 用の VAE `sdxl_vae.safetensors` などを一緒に選ぶとエラーになります）
-6. 終わったら「9. 生成画像の ZIP ダウンロード」で画像を保存します。**Colab を終了すると、生成した画像は消えます**
+1. このページ上のファイル一覧から JSON ファイルを開き、右上のダウンロードボタン（Download raw file）で保存します
+2. 保存した JSON ファイルを ComfyUI の画面にドラッグ＆ドロップします
+3. 「入力：先頭フレーム」の Load Image で自分の画像を選びます。最初は公式テンプレートのサンプル画像の名前が入っていて、そのままだとエラーになります
+4. プロンプトを書き換えて実行（Run / Queue Prompt）します。できた動画は ComfyUI の `output/video/` の中に保存されます
 
-## Anima について
-
-- 自動ダウンロードは、配布元 [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima) から次の3つを Google ドライブの `StableDiffusion/models` に保存します。
-
-| ファイル | 保存先 |
-|---|---|
-| 本体（初期設定は `anima-aesthetic-v1.1`） | `Stable-diffusion` |
-| `qwen_3_06b_base.safetensors`（テキストエンコーダー） | `text_encoder` |
-| `qwen_image_vae.safetensors`（VAE） | `VAE` |
-
-- 本体は `ANIMA_MODEL` で選べます。`anima-turbo-v1.1` は高速版（配布元の推奨は CFG 1・8〜12 ステップ）、`anima-base-v1.0` は LoRA 学習向けの素の版です。
-- 配布元の推奨設定は、512〜1536px、30〜50 ステップ、CFG 4〜5 です。プロンプトのコツは配布元のページに詳しく書かれています。
-- Anima 以外のモデル（SDXL・Illustrious など）も、Google ドライブの `StableDiffusion/models/Stable-diffusion` に置けば使えます。
-
-## 入っている拡張機能
-
-ノートブックが起動時に次の拡張機能を自動で入れます（このリポジトリには入っていません）。
-
-- [ADetailer-Neo](https://github.com/Haoming02/ADetailer-Neo)：顔などを自動で直す
-- [Forge Couple](https://github.com/Haoming02/sd-forge-couple)：画面を区切って複数人物を描き分ける
-- [Florence-2 Neo](https://github.com/AMGarkin/sd-webui-florence-2-neo)：画像から説明文を作る
-- [Civitai Downloader](https://github.com/otacoo/sd-webui-civitai-downloader)：Civitai のモデルを画面から取得する（Colab の「シークレット」に `CIVITAI_API_TOKEN` を登録すると、ログインが必要なモデルも取得できます）
+- 出力サイズは「生成設定」のノード（Resolution Selector）で変えます。軽く試すなら megapixels を小さくします（ワークフロー内の表を参考に）。
+- **実写版**：プロンプトの先頭の `r34l1sm`（LoRA の合図の言葉）は消さないでください。LoRA の強さは 0.7 から、好みで 0.5〜1.0。
+- **アニメ版**：LoRA の強さは 0.8 がおすすめで、好みで 0.6〜1.0。プロンプトはタグ形式（`1woman, anime style, ...`）か文章形式のどちらかで書き、混ぜないほうが安定します。
+- 動画の長さは H3 の決まり（17k+5 フレーム、24fps）に合わせて自動で丸められるので、指定した秒数とぴったり同じにならないことがあります。
 
 ## 元にしたもの
 
-- [Stable Diffusion WebUI Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)（Haoming02）を、固定したバージョンで導入しています。
+- ComfyUI 公式テンプレート [Comfy-Org/workflow_templates](https://github.com/Comfy-Org/workflow_templates)（MIT License）の `video_minimax_h3_i2v.json`（コミット `e95e3b2` の版）を元にしています。
+
+## Colab ですぐ動かしたい方へ
+
+このワークフローを Colab ですぐ動かせるノートブックと、詳しい手順書は、BOOTH のショップ「AIカタチラボ」で準備中です。
+
+→ [AIカタチラボ（BOOTH）](https://aikatachilabo.booth.pm/)
 
 ## 注意
 
-- 動画の中で動作を確認したノートブックを、配布用に整えたものです。Anima の自動ダウンロード（3-2）は配布用に足した部分で、動画では使っていません。
+- 動画の中で動作を確認したノートブックから、ワークフローの部分を取り出したものです。
 - 無保証です。使ったことで生じた損害について責任は負いません。
-- 個別の使い方サポートや、Colab・Forge Neo・モデルの更新への対応はお約束できません。
+- このワークフローは、モデル・LoRA・ノードを配布元から取得して動かします。配布元が公開をやめたり、ファイルを消したり、内容を変えたりした場合は、その部分が動かなくなることがあります。これによる不具合や損害について、責任は負いません。
+- 個別の使い方サポートや、ComfyUI・モデルの更新への対応はお約束できません。
