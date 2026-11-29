@@ -79,7 +79,9 @@ YouTube「AIカタチラボ」の動画で使った [ComfyUI](https://github.com
 | MiniMax-H3-Image | MiniMax-H3-Image Community License |
 | MiniMax H3・ハイブリッド版・Pika-H3-Flex・10Eros Max | MiniMax H3 Community License（10Eros Max は LTX 2.3・Wan 2.2・Krea 2 のライセンスもかかります） |
 | Qwen3.5 9B・潜在アップスケーラー（LBH-123-AI）・顔検出（Bingsu/adetailer） | Apache-2.0 |
-| h3upscale LoRA（sandpies） | MIT |
+| h3upscale LoRA（sandpies） | 配布元の注意書きあり（下を見てください） |
+
+h3upscale LoRA（⑥ で使う）は、配布元が「学習データ（Alissonerdx/h3upscale-4k）と MiniMax H3 の条件を読んでから、再配布・商用に使うこと」としています。学習データのライセンスは「other」で、条件はページに書かれていません。作った動画を商用に使う前に、配布元で確かめてください。
 
 ## 使い方
 
@@ -104,4 +106,5 @@ YouTube「AIカタチラボ」の動画で使った [ComfyUI](https://github.com
 - 動画の中で動作を確認したノートブックから、ワークフローの部分を取り出したものです。
 - 実在の人物に似せた画像・動画、未成年に見える人物、同意のない内容は作らないでください。
 - 無保証です。使ったことで生じた損害について責任は負いません。
+- このワークフローは、モデル・LoRA・ノードを配布元から取得して動かします。配布元が公開をやめたり、ファイルを消したり、内容を変えたりした場合は、その部分が動かなくなることがあります。これによる不具合や損害について、責任は負いません。
 - 個別の使い方サポートや、ComfyUI・ノード・モデルの更新への対応はお約束できません。
