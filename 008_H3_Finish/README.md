@@ -73,6 +73,7 @@ h3_finish:
 | [sigclip_vision_patch14_384.safetensors](https://huggingface.co/Comfy-Org/sigclip_vision_384/resolve/5421dab31229df19801c8e3af446b5a8bc71a3bc/sigclip_vision_patch14_384.safetensors) | `clip_vision` | 約0.86GB | 03 |
 
 - InsightFace の buffalo_l（実写の人の見分け用）は、FaceRefine が初回に自動で取ります。
+- h3upscale LoRA（sandpies、05 で使う）は、配布元が「学習データ（Alissonerdx/h3upscale-4k）と MiniMax H3 の条件を読んでから、再配布・商用に使うこと」としています。学習データのライセンスは「other」で、条件はページに書かれていません。作った動画を商用に使う前に、配布元で確かめてください。
 - 05 は、Upsampler の LoRA が素の H3 で学習されているため、素の H3（ref2va pruned int8）を使います。顔を直すのと同じ 10Eros に替えても動く見込みですが、試していません。
 
 ## 使い方
@@ -101,4 +102,5 @@ h3_finish:
 
 - 動画の中で動作を確認したノートブックから、ワークフローの部分を取り出したものです。
 - 無保証です。使ったことで生じた損害について責任は負いません。
+- このワークフローは、モデル・LoRA・ノードを配布元から取得して動かします。配布元が公開をやめたり、ファイルを消したり、内容を変えたりした場合は、その部分が動かなくなることがあります。これによる不具合や損害について、責任は負いません。
 - 個別の使い方サポートや、ComfyUI・ノード・モデルの更新への対応はお約束できません。
